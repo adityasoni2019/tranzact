@@ -1,4 +1,14 @@
 ```markdown
+
+
+
+
+Draw.io link (download from here) - https://drive.google.com/file/d/1cYSbZ3ohgpqVCQT68G3R4FogNBJAS7M4/view?usp=sharing
+
+Image attached at the end.
+
+
+
 # Approach Document
 
 ## 1. Initial Understanding
@@ -197,5 +207,8 @@ Show your math. We care more about the reasoning than the exact numbers.
 | 6 | **CloudWatch, ECR, Secrets + guard/digest** | ~10 alarms × $0.10 = $1.0. Logs 1–3 GB (Chromium is chatty; 14–30-day retention) × ~$0.67 = $0.7–2. ECR image ~1.5 GB × $0.10 = $0.15. Secrets Manager 2 × $0.40 = $0.80. Kill-switch + daily digest + Mark failed Lambdas ≈ $0.01. SES digest email ≈ $0. AWS Budgets (first 2) and Cost Anomaly Detection: free. | **$5** |
 |  | **Total (pre-tax)** |  | **$46** |
 |  | **Total in ₹** | $46 × 114.46 | **≈ ₹5,270/month = 42% of ₹12,500** (≈ ₹5,050 at ₹93/$) |
+
+<img width="1421" height="980" alt="image" src="https://github.com/user-attachments/assets/8666c035-2531-4840-ad61-70393703a173" />
+
 
 ```
