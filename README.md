@@ -208,7 +208,8 @@ Show your math. We care more about the reasoning than the exact numbers.
 |  | **Total (pre-tax)** |  | **$46** |
 |  | **Total in ₹** | $46 × 114.46 | **≈ ₹5,270/month = 42% of ₹12,500** (≈ ₹5,050 at ₹93/$) |
 
-<img width="1421" height="980" alt="image" src="https://github.com/user-attachments/assets/8666c035-2531-4840-ad61-70393703a173" />
 
 
 ```
+
+<img width="1421" height="980" alt="image" src="https://github.com/user-attachments/assets/8666c035-2531-4840-ad61-70393703a173" />
