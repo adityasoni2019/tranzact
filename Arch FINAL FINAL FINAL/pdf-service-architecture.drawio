@@ -1,0 +1,1322 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mxfile host="app.diagrams.net" agent="python-etree" version="24.7.17" type="device">
+  <diagram name="1 · Architecture" id="page-architecture">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1270" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p1-z_browser" value="CUSTOMER'S BROWSER" style="rounded=1;absoluteArcSize=1;arcSize=18;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=16;spacingTop=10;fontFamily=Helvetica;fontSize=13;fontStyle=1;strokeWidth=1.5;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="20" y="100" width="250" height="1120" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-z_erp" value="EXISTING ERP — infra unchanged" style="rounded=1;absoluteArcSize=1;arcSize=18;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=16;spacingTop=10;fontFamily=Helvetica;fontSize=13;fontStyle=1;strokeWidth=1.5;fillColor=#FAF8F5;strokeColor=#D6D3D1;fontColor=#57534E;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="290" y="100" width="270" height="1120" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-z_pdf" value="PDF SERVICE — new, serverless (AWS Mumbai)" style="rounded=1;absoluteArcSize=1;arcSize=18;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=16;spacingTop=10;fontFamily=Helvetica;fontSize=13;fontStyle=1;strokeWidth=1.5;fillColor=#F0FDFA;strokeColor=#5EEAD4;fontColor=#115E59;" vertex="1" parent="1">
+          <mxGeometry x="580" y="100" width="740" height="1120" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-r_group" value="Same container image&lt;br&gt;HTML templates baked in (versioned)&lt;br&gt;Chromium launched once, then reused&lt;br&gt;Big tables → 200-row chunks, then merged" style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=none;dashed=1;dashPattern=4 4;strokeColor=#94A3B8;verticalAlign=bottom;align=center;spacingBottom=6;fontFamily=Helvetica;fontSize=11;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="1045" y="145" width="265" height="572" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-storage" value="STORAGE" style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#F8FAFC;strokeColor=#CBD5E1;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="605" y="970" width="700" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-web" value="&lt;b style=&quot;font-size:13px;color:#0F172A&quot;&gt;ERP web pages&lt;/b&gt;&lt;br&gt;Download PDF (1 doc)&lt;br&gt;Generate PDFs&lt;br&gt;(up to 100)" style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5E1;shadow=1;align=left;verticalAlign=top;spacingLeft=62;spacingTop=12;spacingRight=6;fontFamily=Helvetica;fontSize=12;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="40" y="160" width="210" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-tray" value="&lt;b style=&quot;font-size:13px;color:#0F172A&quot;&gt;Download Tray (new)&lt;/b&gt;&lt;br&gt;Toast for 1 file;&lt;br&gt;Drive-style tray for many&lt;br&gt;live &quot;23 / 50&quot; + per-file&lt;br&gt;status · retry failed&lt;br&gt;ZIP built in the browser" style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5E1;shadow=1;align=left;verticalAlign=top;spacingLeft=62;spacingTop=12;spacingRight=6;fontFamily=Helvetica;fontSize=12;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="40" y="420" width="210" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-django" value="&lt;b style=&quot;font-size:14px;color:#0F172A&quot;&gt;Django monolith&lt;/b&gt;&lt;br&gt;EC2 r6i.large (unchanged). New &lt;span style=&quot;font-family:Courier New&quot;&gt;pdf_client&lt;/span&gt; module freezes the data and hands off in ~100 ms; it never waits for a render." style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5E1;shadow=1;align=left;verticalAlign=top;spacingLeft=62;spacingTop=12;spacingRight=10;fontFamily=Helvetica;fontSize=12;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="310" y="160" width="230" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-pg" value="&lt;b style=&quot;font-size:13px;color:#0F172A&quot;&gt;PostgreSQL (RDS)&lt;/b&gt;&lt;br&gt;source of truth" style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5E1;shadow=1;align=center;verticalAlign=top;spacingLeft=6;spacingTop=50;spacingRight=6;fontFamily=Helvetica;fontSize=12;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="310" y="340" width="110" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-redis" value="&lt;b style=&quot;font-size:13px;color:#0F172A&quot;&gt;Redis&lt;/b&gt;&lt;br&gt;cache only · untouched" style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5E1;shadow=1;align=center;verticalAlign=top;spacingLeft=6;spacingTop=50;spacingRight=6;fontFamily=Helvetica;fontSize=12;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="430" y="340" width="110" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-note" value="&lt;b style=&quot;font-size:13px&quot;&gt;Why Django never waits&lt;/b&gt;&lt;br&gt;At 1,000 PDFs/min, waiting 2.5 s per render would pin ~42 workers. This 2-vCPU box runs ~5. So Django hands off, and the browser waits on the PDF service instead." style="rounded=1;absoluteArcSize=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#FFFBEB;strokeColor=#FDE68A;fontColor=#78350F;align=left;verticalAlign=top;spacing=12;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="310" y="540" width="230" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-api" value="&lt;b style=&quot;font-size:14px;color:#0F172A&quot;&gt;PDF API&lt;/b&gt;&lt;br&gt;API Gateway + small Lambda" style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5E1;shadow=1;align=left;verticalAlign=top;spacingLeft=62;spacingTop=12;spacingRight=10;fontFamily=Helvetica;fontSize=12;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="605" y="160" width="175" height="480" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-r_int" value="&lt;b style=&quot;font-size:14px;color:#0F172A&quot;&gt;⚡ Interactive renderer&lt;/b&gt;&lt;br&gt;Lambda&lt;br&gt;up to 80 in parallel (reserved)&lt;br&gt;kept warm: 2 from 09–21 IST Mon–Sat, 1 at all other hours&lt;br&gt;no queue" style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5E1;shadow=1;align=left;verticalAlign=top;spacingLeft=62;spacingTop=12;spacingRight=10;fontFamily=Helvetica;fontSize=12;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="165" width="240" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-r_heavy" value="&lt;b style=&quot;font-size:14px;color:#0F172A&quot;&gt;🧱 Heavy renderer&lt;/b&gt;&lt;br&gt;Lambda&lt;br&gt;4 GB · 120 s timeout&lt;br&gt;pulls from the heavy queue&lt;br&gt;max 20 in parallel" style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5E1;shadow=1;align=left;verticalAlign=top;spacingLeft=62;spacingTop=12;spacingRight=10;fontFamily=Helvetica;fontSize=12;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="345" width="240" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-r_batch" value="&lt;b style=&quot;font-size:14px;color:#0F172A&quot;&gt;📦 Batch renderer&lt;/b&gt;&lt;br&gt;Lambda&lt;br&gt;pulls from the queue&lt;br&gt;max 70 in parallel (≈ 1,400 PDFs/min), so bulk can never starve single" style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5E1;shadow=1;align=left;verticalAlign=top;spacingLeft=62;spacingTop=12;spacingRight=10;fontFamily=Helvetica;fontSize=12;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="525" width="240" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-sqs_heavy" value="&lt;b style=&quot;font-size:13px;color:#0F172A&quot;&gt;SQS heavy queue&lt;/b&gt;&lt;br&gt;docs of 450+ rows&lt;br&gt;(single or bulk)&lt;br&gt;+ crashed docs&lt;br&gt;3 tries, then DLQ" style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5E1;shadow=1;align=left;verticalAlign=top;spacingLeft=62;spacingTop=12;spacingRight=10;fontFamily=Helvetica;fontSize=12;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="820" y="350" width="190" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-sqs" value="&lt;b style=&quot;font-size:14px;color:#0F172A&quot;&gt;SQS queue&lt;/b&gt;&lt;br&gt;bulk&lt;br&gt;1 message per PDF&lt;br&gt;(a pointer, not&lt;br&gt;the data)" style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5E1;shadow=1;align=left;verticalAlign=top;spacingLeft=62;spacingTop=12;spacingRight=10;fontFamily=Helvetica;fontSize=12;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="820" y="530" width="190" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-dlq" value="&lt;b style=&quot;font-size:13px;color:#0F172A&quot;&gt;Dead-letter queue&lt;/b&gt;&lt;br&gt;after 3 failed tries" style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5E1;shadow=1;align=left;verticalAlign=top;spacingLeft=52;spacingTop=8;spacingRight=10;fontFamily=Helvetica;fontSize=12;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="820" y="670" width="190" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-cw" value="&lt;b style=&quot;font-size:13px;color:#0F172A&quot;&gt;CloudWatch alarms&lt;/b&gt;&lt;br&gt;DLQ &amp;gt; 0&lt;br&gt;queue age &amp;gt; 60 s&lt;br&gt;crash rate · p95" style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5E1;shadow=1;align=left;verticalAlign=top;spacingLeft=52;spacingTop=8;spacingRight=6;fontFamily=Helvetica;fontSize=12;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="820" y="750" width="190" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-guard" value="&lt;b style=&quot;font-size:13px;color:#0F172A&quot;&gt;Spend kill-switch&lt;/b&gt;&lt;br&gt;pauses bulk + heavy&lt;br&gt;after 15 min at ≥ 90%&lt;br&gt;Budgets $55/$87/$109&lt;br&gt;+ anomaly alerts" style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5E1;shadow=1;align=left;verticalAlign=top;spacingLeft=52;spacingTop=8;spacingRight=6;fontFamily=Helvetica;fontSize=12;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="820" y="852" width="200" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-digest" value="&lt;b style=&quot;font-size:13px;color:#0F172A&quot;&gt;Daily digest&lt;/b&gt;&lt;br&gt;Lambda · 00:30 IST&lt;br&gt;chains the day's hashes&lt;br&gt;→ locked in the archive&lt;br&gt;→ emailed to compliance" style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5E1;shadow=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;spacingRight=6;fontFamily=Helvetica;fontSize=12;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="830" width="160" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-ddb" value="&lt;b style=&quot;font-size:14px;color:#0F172A&quot;&gt;Jobs &amp;amp; progress&lt;/b&gt;&lt;br&gt;DynamoDB · on-demand&lt;br&gt;per-file status&lt;br&gt;batch counters&lt;br&gt;render cache&lt;br&gt;(same version → reuse)&lt;br&gt;SHA-256 index" style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5E1;shadow=1;align=left;verticalAlign=top;spacingLeft=62;spacingTop=12;spacingRight=10;fontFamily=Helvetica;fontSize=12;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="625" y="1002" width="220" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-s3_work" value="&lt;b style=&quot;font-size:14px;color:#0F172A&quot;&gt;S3 work bucket&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-family:Courier New&quot;&gt;snapshots/&lt;/span&gt;&lt;br&gt;T0 input JSON&lt;br&gt;no lock&lt;br&gt;30-day expiry" style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5E1;shadow=1;align=left;verticalAlign=top;spacingLeft=62;spacingTop=12;spacingRight=10;fontFamily=Helvetica;fontSize=12;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="865" y="1002" width="190" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-s3" value="&lt;b style=&quot;font-size:14px;color:#0F172A&quot;&gt;PDF archive (S3)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-family:Courier New&quot;&gt;pdfs/&lt;/span&gt; — every PDF&lt;br&gt;+ its SHA-256&lt;br&gt;Object Lock (WORM)&lt;br&gt;for 8 years&lt;br&gt;→ Glacier Instant Retrieval after 30 days (small files too)" style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5E1;shadow=1;align=left;verticalAlign=top;spacingLeft=62;spacingTop=12;spacingRight=10;fontFamily=Helvetica;fontSize=12;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="1075" y="1002" width="210" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-legend" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#E2E8F0;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="10" width="440" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-markfail" value="&lt;b style=&quot;font-size:13px;color:#0F172A&quot;&gt;Mark failed&lt;/b&gt;&lt;br&gt;Lambda on DLQ&lt;br&gt;status → Failed&lt;br&gt;counts as done" style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5E1;shadow=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;spacingRight=6;fontFamily=Helvetica;fontSize=12;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="700" y="750" width="112" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-panel" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#E2E8F0;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="100" width="440" height="1120" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-web_ic" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#475569;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="52" y="174" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-web_ic_win" value="" style="rounded=1;absoluteArcSize=1;arcSize=5;html=1;fillColor=none;strokeColor=#FFFFFF;strokeWidth=1.8;" vertex="1" parent="1">
+          <mxGeometry x="60" y="184" width="24" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-web_ic_bar" value="" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="60" y="189" width="24" height="1.8" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-tray_ic" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#475569;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="52" y="434" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-tray_ic_arrow" value="↓" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=20;fontColor=#FFFFFF;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="52" y="438" width="40" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-tray_ic_tray" value="" style="rounded=1;absoluteArcSize=1;arcSize=2;html=1;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="63" y="463" width="18" height="2.5" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-tray_track" value="" style="rounded=1;absoluteArcSize=1;arcSize=6;html=1;whiteSpace=wrap;fillColor=#E2E8F0;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="60" y="578" width="130" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-tray_fill" value="" style="rounded=1;absoluteArcSize=1;arcSize=6;html=1;whiteSpace=wrap;fillColor=#EA580C;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="60" y="578" width="60" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-django_ic" value="" style="sketch=0;outlineConnect=0;html=1;aspect=fixed;dashed=0;fillColor=#475569;strokeColor=#FFFFFF;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;" vertex="1" parent="1">
+          <mxGeometry x="322" y="174" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-pg_ic" value="" style="sketch=0;outlineConnect=0;html=1;aspect=fixed;dashed=0;fillColor=#475569;strokeColor=#FFFFFF;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.rds;" vertex="1" parent="1">
+          <mxGeometry x="345" y="350" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-redis_ic" value="" style="sketch=0;outlineConnect=0;html=1;aspect=fixed;dashed=0;fillColor=#475569;strokeColor=#FFFFFF;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elasticache;" vertex="1" parent="1">
+          <mxGeometry x="465" y="350" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-api_ic" value="" style="sketch=0;outlineConnect=0;html=1;aspect=fixed;dashed=0;fillColor=#475569;strokeColor=#FFFFFF;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.api_gateway;" vertex="1" parent="1">
+          <mxGeometry x="617" y="174" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-r_int_ic" value="" style="sketch=0;outlineConnect=0;html=1;aspect=fixed;dashed=0;fillColor=#475569;strokeColor=#FFFFFF;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;" vertex="1" parent="1">
+          <mxGeometry x="1072" y="179" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-r_heavy_ic" value="" style="sketch=0;outlineConnect=0;html=1;aspect=fixed;dashed=0;fillColor=#475569;strokeColor=#FFFFFF;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;" vertex="1" parent="1">
+          <mxGeometry x="1072" y="359" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-r_batch_ic" value="" style="sketch=0;outlineConnect=0;html=1;aspect=fixed;dashed=0;fillColor=#475569;strokeColor=#FFFFFF;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;" vertex="1" parent="1">
+          <mxGeometry x="1072" y="539" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-sqs_heavy_ic" value="" style="sketch=0;outlineConnect=0;html=1;aspect=fixed;dashed=0;fillColor=#475569;strokeColor=#FFFFFF;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sqs;" vertex="1" parent="1">
+          <mxGeometry x="832" y="364" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-sqs_ic" value="" style="sketch=0;outlineConnect=0;html=1;aspect=fixed;dashed=0;fillColor=#475569;strokeColor=#FFFFFF;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sqs;" vertex="1" parent="1">
+          <mxGeometry x="832" y="544" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-dlq_ic" value="" style="sketch=0;outlineConnect=0;html=1;aspect=fixed;dashed=0;fillColor=#475569;strokeColor=#FFFFFF;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sqs;" vertex="1" parent="1">
+          <mxGeometry x="832" y="682" width="32" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-cw_ic" value="" style="sketch=0;outlineConnect=0;html=1;aspect=fixed;dashed=0;fillColor=#475569;strokeColor=#FFFFFF;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch_2;" vertex="1" parent="1">
+          <mxGeometry x="832" y="762" width="32" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-guard_ic" value="" style="sketch=0;outlineConnect=0;html=1;aspect=fixed;dashed=0;fillColor=#475569;strokeColor=#FFFFFF;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;" vertex="1" parent="1">
+          <mxGeometry x="832" y="864" width="32" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-ddb_ic" value="" style="sketch=0;outlineConnect=0;html=1;aspect=fixed;dashed=0;fillColor=#475569;strokeColor=#FFFFFF;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.dynamodb;" vertex="1" parent="1">
+          <mxGeometry x="637" y="1016" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-s3_work_ic" value="" style="sketch=0;outlineConnect=0;html=1;aspect=fixed;dashed=0;fillColor=#475569;strokeColor=#FFFFFF;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;" vertex="1" parent="1">
+          <mxGeometry x="877" y="1016" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-s3_ic" value="" style="sketch=0;outlineConnect=0;html=1;aspect=fixed;dashed=0;fillColor=#475569;strokeColor=#FFFFFF;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;" vertex="1" parent="1">
+          <mxGeometry x="1087" y="1016" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-tray_count" value="23 / 50" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10.5;fontColor=#334155;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="196" y="569" width="48" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-api_eps" value="&lt;div style=&quot;font-family:Courier New;font-size:11px;color:#334155;margin-bottom:12px&quot;&gt;POST /docs&lt;br&gt;POST /batches&lt;br&gt;GET /jobs/:id/wait&lt;br&gt;POST /retry&lt;br&gt;GET /manifest&lt;br&gt;POST /verify&lt;br&gt;POST /docs/:id/changed&lt;/div&gt;&lt;div style=&quot;padding-left:10px;text-indent:-10px;margin-bottom:6px&quot;&gt;•&amp;nbsp;&amp;nbsp;validates JSON&lt;/div&gt;&lt;div style=&quot;padding-left:10px;text-indent:-10px;margin-bottom:6px&quot;&gt;•&amp;nbsp;&amp;nbsp;long-poll ≤ 25 s; checks the status every 100 ms&lt;/div&gt;&lt;div style=&quot;padding-left:10px;text-indent:-10px;margin-bottom:6px&quot;&gt;•&amp;nbsp;&amp;nbsp;cache key = doc + payload hash + template version; same key → reuses the PDF&lt;/div&gt;&lt;div style=&quot;padding-left:10px;text-indent:-10px;margin-bottom:6px&quot;&gt;•&amp;nbsp;&amp;nbsp;Django calls are signed; the browser uses a 15-min job token&lt;/div&gt;&lt;div style=&quot;padding-left:10px;text-indent:-10px;margin-bottom:6px&quot;&gt;•&amp;nbsp;&amp;nbsp;per customer: ≤ 300 single PDFs/min, ≤ 3 batches at once&lt;/div&gt;&lt;div style=&quot;padding-left:10px;text-indent:-10px;margin-bottom:0px&quot;&gt;•&amp;nbsp;&amp;nbsp;verify: receives only a hash + doc ref, never the PDF&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;fontColor=#475569;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="617" y="228" width="155" height="404" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-title" value="PDF Generation Service — Architecture" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=26;fontColor=#0F172A;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1200" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-subtitle" value="Single PDF: download starts in ~3 s · Bulk: up to 100 PDFs with live per-file progress · Serverless on AWS Mumbai · ≈ ₹5,270/month incl. GST, of a ₹12,500 budget" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontColor=#64748B;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="58" width="1250" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-lg_blue_t" value="Single PDF · steps 1–6" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#475569;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="19" width="150" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-lg_orange_t" value="Bulk · steps A–G" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#475569;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1604" y="19" width="160" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-lg_heavy_t" value="Large docs (450+ rows) · steps L1–L2" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#475569;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="41" width="260" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-lg_status_t" value="status / reads" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#475569;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="63" width="92" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-lg_fail_t" value="failure" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#475569;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1544" y="63" width="50" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-lg_chip_t" value="constraint → page 2" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#475569;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1646" y="63" width="128" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-cost" value="≈ ₹5,270 / month" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#115E59;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="966" y="110" width="170" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-l_e3" value="direct invoke · no queue" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#475569;fontStyle=2;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="820" y="203" width="200" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-l_e6" value="after 3 tries" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#DC2626;fontStyle=2;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="922" y="646" width="90" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-l_e18" value="crash or timeout&lt;br&gt;→ retry on 4 GB" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#DC2626;fontStyle=2;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="870" y="290" width="114" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-l_e19" value="crash → retry&lt;br&gt;on 4 GB" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#DC2626;fontStyle=2;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="940" y="474" width="84" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-l_e20" value="PUT T0 snapshot&lt;br&gt;to work bucket" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontSize=11;fontColor=#475569;fontStyle=2;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="452" y="742" width="112" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-l_e7" value="save PDF + SHA-256&lt;br&gt;update status" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#475569;fontStyle=2;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1175" y="760" width="130" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-l_e8" value="jobs ·&lt;br&gt;snapshots ·&lt;br&gt;signed URLs" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#475569;fontStyle=2;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="606" y="656" width="80" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-l_e9" value="status: long-poll / every 2 s" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#475569;fontStyle=2;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="300" y="458" width="200" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-l_e10" value="PDF downloads · 15-min signed URLs" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#475569;fontStyle=2;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="300" y="1156" width="250" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-l_e11" value="1 txn · never from cache" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#475569;fontStyle=2;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="372" y="303" width="160" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-l_e13" value="update&lt;br&gt;DynamoDB" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#475569;fontStyle=2;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1036" y="726" width="62" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-panel_t" value="How a request flows" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=16;fontColor=#0F172A;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="116" width="400" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-sec_single" value="⚡ SINGLE PDF — download starts in ~3 s (target &amp;lt; 5 s)" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12.5;fontColor=#2563EB;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="150" width="400" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-sec_single_note" value="Files of 450+ rows take longer: ≈ 2–3 s per 200 rows (steps L1–L2)." style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#64748B;fontStyle=2;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="170" width="400" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-s_1_t" value="User clicks &lt;b&gt;Download PDF&lt;/b&gt;." style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;fontColor=#334155;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1392" y="196" width="370" height="18.4" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-s_2_t" value="Django reads the invoice in one DB transaction (not from cache) and POSTs the JSON to the PDF API. It gets a job id back in ~100 ms. Django never waits." style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;fontColor=#334155;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1392" y="234" width="370" height="47.2" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-s_3_t" value="Same doc, payload hash and template already rendered? Reuse it (instant). &lt;b&gt;450 rows or more?&lt;/b&gt; It goes to the heavy renderer instead (steps L1–L2). Otherwise, invoke the interactive renderer directly, with no queue." style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;fontColor=#334155;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1392" y="293.2" width="370" height="61.6" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-s_4_t" value="The render takes ≈ 2–3 s on a warm Chromium. The PDF and its SHA-256 are saved to S3 (WORM), then DynamoDB is updated. Crash or timeout → heavy queue, retried on 4 GB; 3 strikes → Failed." style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;fontColor=#334155;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1392" y="366.8" width="370" height="61.6" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-s_5_t" value="The browser long-polls &lt;b&gt;GET /jobs/:id/wait&lt;/b&gt;; checked every 100 ms, it returns a 15-min signed URL once ready." style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;fontColor=#334155;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1392" y="440.4" width="370" height="32.8" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-s_6_t" value="The native download starts about 3 s after the click. A file of 450+ rows takes longer (1,000 rows ≈ 10–15 s). Re-downloads are instant." style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;fontColor=#334155;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1392" y="485.2" width="370" height="47.2" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-sec_bulk" value="📦 BULK — up to 100 PDFs, live progress" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12.5;fontColor=#EA580C;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="552.4" width="400" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-s_A_t" value="User selects up to 100 documents and clicks &lt;b&gt;Generate PDFs&lt;/b&gt;." style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;fontColor=#334155;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1392" y="582.4" width="370" height="18.4" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-s_B_t" value="Django freezes them in &lt;b&gt;one DB snapshot at T0&lt;/b&gt;, PUTs it to S3 (gzipped) and POSTs only the batch metadata." style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;fontColor=#334155;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1392" y="620.4" width="370" height="32.8" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-s_C_t" value="The PDF API checks the snapshot is in S3 and queues one message per PDF. The message is a pointer, not the data." style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;fontColor=#334155;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1392" y="665.2" width="370" height="32.8" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-s_D_t" value="Batch renderers take up to 70 at a time (≈ 1,400 PDFs/min) and render only from the frozen snapshot." style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;fontColor=#334155;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1392" y="710" width="370" height="32.8" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-s_E_t" value="Each PDF is saved with its SHA-256; its status flips at once. Crash → heavy queue (4 GB, smaller chunks); 3 strikes → Failed." style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;fontColor=#334155;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1392" y="754.8" width="370" height="32.8" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-s_F_t" value="The tray polls every 2 s: &quot;23 of 50 ready&quot;, plus each file's status." style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;fontColor=#334155;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1392" y="799.6" width="370" height="18.4" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-s_G_t" value="When done: &lt;b&gt;Retry failed&lt;/b&gt;, or &lt;b&gt;Download ZIP&lt;/b&gt;. The ZIP is built in the browser from individual files, so a dropped connection costs one file, not the batch." style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;fontColor=#334155;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1392" y="837.6" width="370" height="47.2" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-sec_heavy" value="🧱 LARGE DOCUMENTS — 450+ rows, single or bulk" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12.5;fontColor=#334155;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="904.8" width="400" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-s_L1_t" value="The PDF API checks the row count first. A document with &lt;b&gt;450 rows or more&lt;/b&gt;, single or bulk, goes to the heavy queue instead of the normal path." style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;fontColor=#334155;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1392" y="934.8" width="370" height="47.2" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-s_L2_t" value="The heavy renderer (4 GB, up to 20 at a time) renders it in 200-row chunks, merges them, and saves it like any other PDF. Crash → retry with smaller chunks; 3 strikes → Failed." style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;fontColor=#334155;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1392" y="994" width="370" height="47.2" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-panel_foot" value="C1–C6 = scenario constraints → page 2 · Tray UX → page 3 · External services: AWS managed only" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=11;fontColor=#64748B;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="1180" width="400" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-footer" value="Security: S3 private + encrypted · signed URLs expire in 15 min · Django → API calls are signed · browser gets a 15-min, job-scoped token · Chromium runs with JavaScript off and no network access" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=11;fontColor=#64748B;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="20" y="1232" width="1760" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-lg_blue" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2.5;endArrow=block;endFill=1;endSize=7;strokeColor=#2563EB;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1356" y="28" as="sourcePoint" />
+            <mxPoint x="1392" y="28" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-lg_orange" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2.5;endArrow=block;endFill=1;endSize=7;strokeColor=#EA580C;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1560" y="28" as="sourcePoint" />
+            <mxPoint x="1596" y="28" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-lg_heavy" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2.5;endArrow=block;endFill=1;endSize=7;strokeColor=#334155;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1356" y="50" as="sourcePoint" />
+            <mxPoint x="1392" y="50" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-lg_status" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;dashed=1;dashPattern=5 4;strokeColor=#64748B;endArrow=open;endSize=8;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1356" y="72" as="sourcePoint" />
+            <mxPoint x="1392" y="72" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-lg_fail" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;dashed=1;dashPattern=5 4;strokeColor=#DC2626;endArrow=open;endSize=8;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1500" y="72" as="sourcePoint" />
+            <mxPoint x="1536" y="72" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-e1a" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2.5;endArrow=block;endFill=1;endSize=7;strokeColor=#2563EB;exitX=1;exitY=0.38;exitDx=0;exitDy=0;entryX=0;entryY=0.292308;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-web" target="p1-django">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-e1b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2.5;endArrow=block;endFill=1;endSize=7;strokeColor=#EA580C;exitX=1;exitY=0.62;exitDx=0;exitDy=0;entryX=0;entryY=0.476923;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-web" target="p1-django">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-e2a" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2.5;endArrow=block;endFill=1;endSize=7;strokeColor=#2563EB;exitX=1;exitY=0.292308;exitDx=0;exitDy=0;entryX=0;entryY=0.079167;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-django" target="p1-api">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-e2b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2.5;endArrow=block;endFill=1;endSize=7;strokeColor=#EA580C;exitX=1;exitY=0.476923;exitDx=0;exitDy=0;entryX=0;entryY=0.129167;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-django" target="p1-api">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2.5;endArrow=block;endFill=1;endSize=7;strokeColor=#2563EB;exitX=1;exitY=0.135417;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-api" target="p1-r_int">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2.5;endArrow=block;endFill=1;endSize=7;strokeColor=#EA580C;exitX=1;exitY=0.885417;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-api" target="p1-sqs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-e16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2.5;endArrow=block;endFill=1;endSize=7;strokeColor=#334155;exitX=1;exitY=0.510417;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-api" target="p1-sqs_heavy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-e17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2.5;endArrow=block;endFill=1;endSize=7;strokeColor=#334155;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-sqs_heavy" target="p1-r_heavy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-e18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;dashed=1;dashPattern=5 4;strokeColor=#DC2626;endArrow=open;endSize=8;exitX=0;exitY=0.833333;exitDx=0;exitDy=0;entryX=0.894737;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-r_int" target="p1-sqs_heavy">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="990" y="265" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-e20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2.5;endArrow=block;endFill=1;endSize=7;strokeColor=#EA580C;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.884615;exitDx=0;exitDy=0;entryX=0.157895;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-django" target="p1-s3_work">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="570" y="275" />
+              <mxPoint x="570" y="1151" />
+              <mxPoint x="895" y="1151" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-e19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;dashed=1;dashPattern=5 4;strokeColor=#DC2626;endArrow=open;endSize=8;exitX=0;exitY=0.166667;exitDx=0;exitDy=0;entryX=1;entryY=0.818182;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-r_batch" target="p1-sqs_heavy">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1030" y="545" />
+              <mxPoint x="1030" y="440" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2.5;endArrow=block;endFill=1;endSize=7;strokeColor=#EA580C;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-sqs" target="p1-r_batch">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;dashed=1;dashPattern=5 4;strokeColor=#DC2626;endArrow=open;endSize=8;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-sqs" target="p1-dlq">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-e7a" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2.5;endArrow=block;endFill=1;endSize=7;strokeColor=#2563EB;exitX=0.207547;exitY=1;exitDx=0;exitDy=0;entryX=0.119048;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-r_group" target="p1-s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-e7b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2.5;endArrow=block;endFill=1;endSize=7;strokeColor=#EA580C;exitX=0.358491;exitY=1;exitDx=0;exitDy=0;entryX=0.309524;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-r_group" target="p1-s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;dashed=1;dashPattern=5 4;strokeColor=#64748B;endArrow=open;endSize=8;exitX=0.485714;exitY=1;exitDx=0;exitDy=0;entryX=0.121429;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-api" target="p1-storage">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-e9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;dashed=1;dashPattern=5 4;strokeColor=#64748B;endArrow=open;endSize=8;exitX=1;exitY=0.333333;exitDx=0;exitDy=0;entryX=0;entryY=0.666667;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-tray" target="p1-api">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-e10a" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2.5;endArrow=block;endFill=1;endSize=7;strokeColor=#2563EB;exitX=0.071429;exitY=1;exitDx=0;exitDy=0;entryX=0.595238;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-s3" target="p1-tray">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1090" y="1182" />
+              <mxPoint x="165" y="1182" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-e10b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2.5;endArrow=block;endFill=1;endSize=7;strokeColor=#EA580C;exitX=0.214286;exitY=1;exitDx=0;exitDy=0;entryX=0.404762;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-s3" target="p1-tray">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1120" y="1206" />
+              <mxPoint x="125" y="1206" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-e11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;dashed=1;dashPattern=5 4;strokeColor=#64748B;endArrow=open;endSize=8;exitX=0.23913;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-django" target="p1-pg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1;dashed=1;dashPattern=1 3;strokeColor=#94A3B8;endArrow=open;endFill=0;endSize=6;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-dlq" target="p1-cw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-e21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1;dashed=1;dashPattern=1 3;strokeColor=#94A3B8;endArrow=open;endFill=0;endSize=6;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.475;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-cw" target="p1-guard">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-e22" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1;dashed=1;dashPattern=1 3;strokeColor=#94A3B8;endArrow=open;endFill=0;endSize=6;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.738095;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-digest" target="p1-s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-e13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;dashed=1;dashPattern=5 4;strokeColor=#64748B;endArrow=open;endSize=8;exitX=0;exitY=0.935315;exitDx=0;exitDy=0;entryX=0.818182;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-r_group" target="p1-ddb">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1030" y="680" />
+              <mxPoint x="1030" y="986" />
+              <mxPoint x="805" y="986" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-e14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;dashed=1;dashPattern=5 4;strokeColor=#DC2626;endArrow=open;endSize=8;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.892857;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-dlq" target="p1-markfail">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="698" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-e15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;dashed=1;dashPattern=5 4;strokeColor=#64748B;endArrow=open;endSize=8;exitX=0.357143;exitY=1;exitDx=0;exitDy=0;entryX=0.522727;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-markfail" target="p1-ddb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-lg_chip" value="C1" style="rounded=1;arcSize=50;html=1;fillColor=#7C3AED;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=11;fontFamily=Helvetica;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1606" y="62" width="34" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-c6" value="C6" style="rounded=1;arcSize=50;html=1;fillColor=#7C3AED;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=11;fontFamily=Helvetica;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="925" y="111" width="34" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-b1" value="1" style="ellipse;aspect=fixed;html=1;whiteSpace=wrap;fillColor=#2563EB;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="269" y="173" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-b2" value="2" style="ellipse;aspect=fixed;html=1;whiteSpace=wrap;fillColor=#2563EB;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="561" y="173" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-b3" value="3" style="ellipse;aspect=fixed;html=1;whiteSpace=wrap;fillColor=#2563EB;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="792" y="200" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-b4" value="4" style="ellipse;aspect=fixed;html=1;whiteSpace=wrap;fillColor=#2563EB;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1072" y="768" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-b5" value="5" style="ellipse;aspect=fixed;html=1;whiteSpace=wrap;fillColor=#2563EB;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="508" y="455" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-b6" value="6" style="ellipse;aspect=fixed;html=1;whiteSpace=wrap;fillColor=#2563EB;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="172" y="720" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-bA" value="A" style="ellipse;aspect=fixed;html=1;whiteSpace=wrap;fillColor=#EA580C;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="269" y="227" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-bB" value="B" style="ellipse;aspect=fixed;html=1;whiteSpace=wrap;fillColor=#EA580C;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="561" y="227" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-bC" value="C" style="ellipse;aspect=fixed;html=1;whiteSpace=wrap;fillColor=#EA580C;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="789" y="560" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-bD" value="D" style="ellipse;aspect=fixed;html=1;whiteSpace=wrap;fillColor=#EA580C;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1021" y="560" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-bE" value="E" style="ellipse;aspect=fixed;html=1;whiteSpace=wrap;fillColor=#EA580C;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1147" y="768" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-bF" value="F" style="ellipse;aspect=fixed;html=1;whiteSpace=wrap;fillColor=#EA580C;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="534" y="455" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-bG" value="G" style="ellipse;aspect=fixed;html=1;whiteSpace=wrap;fillColor=#EA580C;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="98" y="720" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-bL1" value="L1" style="ellipse;aspect=fixed;html=1;whiteSpace=wrap;fillColor=#334155;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="789" y="380" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-bL2" value="L2" style="ellipse;aspect=fixed;html=1;whiteSpace=wrap;fillColor=#334155;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1021" y="380" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-chip_C1" value="C1" style="rounded=1;arcSize=50;html=1;fillColor=#7C3AED;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=11;fontFamily=Helvetica;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="462" y="150" width="34" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-chip_C4" value="C4" style="rounded=1;arcSize=50;html=1;fillColor=#7C3AED;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=11;fontFamily=Helvetica;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="500" y="150" width="34" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-chip_C3" value="C3" style="rounded=1;arcSize=50;html=1;fillColor=#7C3AED;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=11;fontFamily=Helvetica;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="208" y="410" width="34" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-chip_C2" value="C2" style="rounded=1;arcSize=50;html=1;fillColor=#7C3AED;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=11;fontFamily=Helvetica;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1266" y="135" width="34" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-chip_C5" value="C5" style="rounded=1;arcSize=50;html=1;fillColor=#7C3AED;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=11;fontFamily=Helvetica;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1243" y="992" width="34" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-s_1" value="1" style="ellipse;aspect=fixed;html=1;whiteSpace=wrap;fillColor=#2563EB;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="198" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-s_2" value="2" style="ellipse;aspect=fixed;html=1;whiteSpace=wrap;fillColor=#2563EB;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="236" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-s_3" value="3" style="ellipse;aspect=fixed;html=1;whiteSpace=wrap;fillColor=#2563EB;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="295.2" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-s_4" value="4" style="ellipse;aspect=fixed;html=1;whiteSpace=wrap;fillColor=#2563EB;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="368.8" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-s_5" value="5" style="ellipse;aspect=fixed;html=1;whiteSpace=wrap;fillColor=#2563EB;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="442.4" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-s_6" value="6" style="ellipse;aspect=fixed;html=1;whiteSpace=wrap;fillColor=#2563EB;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="487.2" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-s_A" value="A" style="ellipse;aspect=fixed;html=1;whiteSpace=wrap;fillColor=#EA580C;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="584.4" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-s_B" value="B" style="ellipse;aspect=fixed;html=1;whiteSpace=wrap;fillColor=#EA580C;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="622.4" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-s_C" value="C" style="ellipse;aspect=fixed;html=1;whiteSpace=wrap;fillColor=#EA580C;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="667.2" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-s_D" value="D" style="ellipse;aspect=fixed;html=1;whiteSpace=wrap;fillColor=#EA580C;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="712" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-s_E" value="E" style="ellipse;aspect=fixed;html=1;whiteSpace=wrap;fillColor=#EA580C;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="756.8" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-s_F" value="F" style="ellipse;aspect=fixed;html=1;whiteSpace=wrap;fillColor=#EA580C;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="801.6" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-s_G" value="G" style="ellipse;aspect=fixed;html=1;whiteSpace=wrap;fillColor=#EA580C;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="839.6" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-s_L1" value="L1" style="ellipse;aspect=fixed;html=1;whiteSpace=wrap;fillColor=#334155;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="936.8" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-s_L2" value="L2" style="ellipse;aspect=fixed;html=1;whiteSpace=wrap;fillColor=#334155;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="996" width="22" height="22" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="2 · Hard parts" id="page-hard-parts">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1110" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p2-c1_card" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#E2E8F0;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="110" width="420" height="480" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c1_vis" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;html=1;whiteSpace=wrap;fillColor=#F8FAFC;strokeColor=#E2E8F0;" vertex="1" parent="1">
+          <mxGeometry x="46" y="208" width="388" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c2_card" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#E2E8F0;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="470" y="110" width="420" height="480" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c2_vis" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;html=1;whiteSpace=wrap;fillColor=#F8FAFC;strokeColor=#E2E8F0;" vertex="1" parent="1">
+          <mxGeometry x="486" y="208" width="388" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c3_card" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#E2E8F0;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="910" y="110" width="420" height="480" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c3_vis" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;html=1;whiteSpace=wrap;fillColor=#F8FAFC;strokeColor=#E2E8F0;" vertex="1" parent="1">
+          <mxGeometry x="926" y="208" width="388" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c4_card" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#E2E8F0;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="110" width="420" height="480" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c4_vis" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;html=1;whiteSpace=wrap;fillColor=#F8FAFC;strokeColor=#E2E8F0;" vertex="1" parent="1">
+          <mxGeometry x="1366" y="208" width="388" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c5_card" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#E2E8F0;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="610" width="420" height="480" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c5_vis" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;html=1;whiteSpace=wrap;fillColor=#F8FAFC;strokeColor=#E2E8F0;" vertex="1" parent="1">
+          <mxGeometry x="46" y="708" width="388" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c6_card" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#E2E8F0;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="470" y="610" width="420" height="480" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c6_vis" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;html=1;whiteSpace=wrap;fillColor=#F8FAFC;strokeColor=#E2E8F0;" vertex="1" parent="1">
+          <mxGeometry x="486" y="708" width="388" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-math_card" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#E2E8F0;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="910" y="610" width="420" height="480" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-math_vis" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;html=1;whiteSpace=wrap;fillColor=#F8FAFC;strokeColor=#E2E8F0;" vertex="1" parent="1">
+          <mxGeometry x="926" y="708" width="388" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-risk_card" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#E2E8F0;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="610" width="420" height="480" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c1_b1" value="" style="rounded=1;absoluteArcSize=1;arcSize=3;html=1;whiteSpace=wrap;fillColor=#475569;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="198" y="224" width="7" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c1_b2" value="2.5–3 s" style="rounded=1;absoluteArcSize=1;arcSize=3;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#DC2626;fontFamily=Helvetica;fontSize=11;fontColor=#DC2626;fontStyle=1;align=center;verticalAlign=middle;spacing=2;align=right;spacingRight=8;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="198" y="258" width="210" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c2_po" value="PO ·&lt;br&gt;512&lt;br&gt;rows" style="rounded=1;absoluteArcSize=1;arcSize=6;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#94A3B8;fontFamily=Helvetica;fontSize=11;fontColor=#334155;fontStyle=1;align=center;verticalAlign=middle;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="502" y="218" width="64" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c2_ch0" value="rows 1–200" style="rounded=1;absoluteArcSize=1;arcSize=6;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5E1;fontFamily=Helvetica;fontSize=11;fontColor=#334155;fontStyle=0;align=center;verticalAlign=middle;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="606" y="218" width="96" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c2_ch1" value="201–400" style="rounded=1;absoluteArcSize=1;arcSize=6;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5E1;fontFamily=Helvetica;fontSize=11;fontColor=#334155;fontStyle=0;align=center;verticalAlign=middle;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="606" y="244" width="96" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c2_ch2" value="401–512" style="rounded=1;absoluteArcSize=1;arcSize=6;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5E1;fontFamily=Helvetica;fontSize=11;fontColor=#334155;fontStyle=0;align=center;verticalAlign=middle;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="606" y="270" width="96" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c2_doc" value="1 PDF&lt;br&gt;Page 1 of 21" style="shape=note;size=12;rounded=1;absoluteArcSize=1;arcSize=6;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#94A3B8;fontFamily=Helvetica;fontSize=11;fontColor=#334155;fontStyle=0;align=center;verticalAlign=middle;spacing=2;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="742" y="218" width="100" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c3_f0" value="✓" style="rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;fillColor=#16A34A;strokeColor=none;fontFamily=Helvetica;fontSize=10.5;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacing=2;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="942" y="218" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c3_f1" value="✓" style="rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;fillColor=#16A34A;strokeColor=none;fontFamily=Helvetica;fontSize=10.5;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacing=2;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="962" y="218" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c3_f2" value="✓" style="rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;fillColor=#16A34A;strokeColor=none;fontFamily=Helvetica;fontSize=10.5;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacing=2;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="982" y="218" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c3_f3" value="✓" style="rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;fillColor=#16A34A;strokeColor=none;fontFamily=Helvetica;fontSize=10.5;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacing=2;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1002" y="218" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c3_f4" value="✓" style="rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;fillColor=#16A34A;strokeColor=none;fontFamily=Helvetica;fontSize=10.5;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacing=2;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1022" y="218" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c3_f5" value="✓" style="rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;fillColor=#16A34A;strokeColor=none;fontFamily=Helvetica;fontSize=10.5;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacing=2;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="942" y="238" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c3_f6" value="✓" style="rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;fillColor=#16A34A;strokeColor=none;fontFamily=Helvetica;fontSize=10.5;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacing=2;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="962" y="238" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c3_f7" value="✓" style="rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;fillColor=#16A34A;strokeColor=none;fontFamily=Helvetica;fontSize=10.5;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacing=2;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="982" y="238" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c3_f8" value="✓" style="rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;fillColor=#16A34A;strokeColor=none;fontFamily=Helvetica;fontSize=10.5;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacing=2;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1002" y="238" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c3_f9" value="✓" style="rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;fillColor=#16A34A;strokeColor=none;fontFamily=Helvetica;fontSize=10.5;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacing=2;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1022" y="238" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c3_f10" value="✓" style="rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;fillColor=#16A34A;strokeColor=none;fontFamily=Helvetica;fontSize=10.5;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacing=2;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="942" y="258" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c3_f11" value="✓" style="rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;fillColor=#16A34A;strokeColor=none;fontFamily=Helvetica;fontSize=10.5;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacing=2;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="962" y="258" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c3_f12" value="✓" style="rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;fillColor=#16A34A;strokeColor=none;fontFamily=Helvetica;fontSize=10.5;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacing=2;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="982" y="258" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c3_f13" value="✓" style="rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;fillColor=#16A34A;strokeColor=none;fontFamily=Helvetica;fontSize=10.5;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacing=2;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1002" y="258" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c3_f14" value="✓" style="rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;fillColor=#16A34A;strokeColor=none;fontFamily=Helvetica;fontSize=10.5;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacing=2;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1022" y="258" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c3_f15" value="↻" style="rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;fillColor=#D97706;strokeColor=none;fontFamily=Helvetica;fontSize=10.5;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacing=2;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="942" y="278" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c3_f16" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;fillColor=#CBD5E1;strokeColor=none;fontFamily=Helvetica;fontSize=10.5;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacing=2;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="962" y="278" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c3_f17" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;fillColor=#CBD5E1;strokeColor=none;fontFamily=Helvetica;fontSize=10.5;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacing=2;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="982" y="278" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c3_f18" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;fillColor=#CBD5E1;strokeColor=none;fontFamily=Helvetica;fontSize=10.5;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacing=2;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1002" y="278" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c3_f19" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;fillColor=#CBD5E1;strokeColor=none;fontFamily=Helvetica;fontSize=10.5;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacing=2;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1022" y="278" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c3_grid" value="" style="html=1;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="942" y="218" width="96" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c3_zip" value="ZIP" style="rounded=1;absoluteArcSize=1;arcSize=6;html=1;whiteSpace=wrap;fillColor=#475569;strokeColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1078" y="230" width="48" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c4_line" value="" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#CBD5E1;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1426" y="229" width="268" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c4_d0" value="" style="ellipse;html=1;aspect=fixed;fillColor=#7C3AED;strokeColor=#FFFFFF;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1424" y="222" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c4_d1" value="" style="ellipse;html=1;aspect=fixed;fillColor=#D97706;strokeColor=#FFFFFF;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1553" y="222" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c4_d2" value="" style="ellipse;html=1;aspect=fixed;fillColor=#16A34A;strokeColor=#FFFFFF;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1682" y="222" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c5_pdf" value="PDF bytes" style="shape=note;size=10;rounded=1;absoluteArcSize=1;arcSize=6;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#94A3B8;fontFamily=Helvetica;fontSize=11;fontColor=#334155;fontStyle=0;align=center;verticalAlign=middle;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="60" y="720" width="74" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c5_hash" value="SHA-256 a3f9…" style="rounded=1;absoluteArcSize=1;arcSize=28;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#475569;fontFamily=Helvetica;fontSize=11;fontColor=#334155;fontStyle=1;align=center;verticalAlign=middle;spacing=2;fontFamily=Courier New;" vertex="1" parent="1">
+          <mxGeometry x="160" y="728" width="120" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c5_lock" value="🔒 S3 Object Lock&lt;br&gt;8 yrs" style="rounded=1;absoluteArcSize=1;arcSize=6;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#475569;fontFamily=Helvetica;fontSize=11;fontColor=#334155;fontStyle=1;align=center;verticalAlign=middle;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="306" y="720" width="116" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c6_fill" value="" style="rounded=1;absoluteArcSize=1;arcSize=6;html=1;whiteSpace=wrap;fillColor=#5EEAD4;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="502" y="762" width="150" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c6_pct" value="42 %" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#115E59;" vertex="1" parent="1">
+          <mxGeometry x="502" y="762" width="150" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c6_bar" value="" style="rounded=1;absoluteArcSize=1;arcSize=6;html=1;whiteSpace=wrap;fillColor=none;strokeColor=#94A3B8;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="502" y="762" width="356" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-math_t0" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontFamily=Helvetica;fontSize=11;fontColor=#334155;fontStyle=0;align=center;verticalAlign=middle;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="936" y="716" width="117" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-math_t1" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontFamily=Helvetica;fontSize=11;fontColor=#334155;fontStyle=0;align=center;verticalAlign=middle;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1061" y="716" width="117" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-math_t2" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontFamily=Helvetica;fontSize=11;fontColor=#334155;fontStyle=0;align=center;verticalAlign=middle;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1186" y="716" width="117" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-title" value="How the hard parts are handled" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=26;fontColor=#0F172A;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1200" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-subtitle" value="Six scenario constraints (C1–C6), the capacity math, and what can still break" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontColor=#64748B;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="58" width="1250" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c1_title" value="Don't overload the existing Django box" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#0F172A;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="90" y="124" width="344" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c1_prob" value="&lt;b&gt;Problem:&lt;/b&gt; Rendering in Django, or even waiting for a render, at 1,000/min would pin ~42 workers. A 2-vCPU box runs ~5." style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;fontColor=#64748B;fontStyle=2;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="46" y="162" width="388" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c1_l1" value="Django time per PDF — hand-off" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontSize=11;fontColor=#475569;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="54" y="218" width="134" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c1_v1" value="0.1 s" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="211" y="223" width="60" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c1_l2" value="if Django waited" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontSize=11;fontColor=#475569;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="54" y="256" width="134" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c1_cap" value="~30× less time holding a worker" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=11.5;fontColor=#334155;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="54" y="290" width="372" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c1_ans" value="&lt;div style=&quot;padding-left:11px;text-indent:-11px;margin-bottom:6px&quot;&gt;•&amp;nbsp;&amp;nbsp;Django only builds the JSON and hands it off (~100 ms). The browser waits on the PDF service, not on Django.&lt;/div&gt;&lt;div style=&quot;padding-left:11px;text-indent:-11px;margin-bottom:6px&quot;&gt;•&amp;nbsp;&amp;nbsp;Changes to the monolith: one &lt;span style=&quot;font-family:Courier New&quot;&gt;pdf_client&lt;/span&gt; module, 2 new endpoints + a post-save hook, 2 IAM permissions (call the API, write snapshots to S3). Nothing existing changes. Before launch it must pass a peak load test (1,000 PDFs/min + 10 batches/min).&lt;/div&gt;&lt;div style=&quot;padding-left:11px;text-indent:-11px;margin-bottom:6px&quot;&gt;•&amp;nbsp;&amp;nbsp;Redis stays a cache. Job state lives in DynamoDB, because an evictable cache must never hold jobs.&lt;/div&gt;&lt;div style=&quot;padding-left:11px;text-indent:-11px;margin-bottom:0px&quot;&gt;•&amp;nbsp;&amp;nbsp;Renderers never query RDS. That means no new DB connections, and no VPC or NAT Gateway (≈ ₹3,500/month saved).&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;fontColor=#334155;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="46" y="332" width="388" height="246" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c2_title" value="500+ line items crash Chromium" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#0F172A;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="530" y="124" width="344" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c2_prob" value="&lt;b&gt;Problem:&lt;/b&gt; Memory grows with table size, so big purchase orders crash mid-render." style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;fontColor=#64748B;fontStyle=2;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="486" y="162" width="388" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c2_cap" value="memory per step stays flat" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=10.5;fontColor=#64748B;fontStyle=2;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="494" y="298" width="372" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c2_ans" value="&lt;div style=&quot;padding-left:11px;text-indent:-11px;margin-bottom:6px&quot;&gt;•&amp;nbsp;&amp;nbsp;&lt;b&gt;Measure first:&lt;/b&gt; plot memory against rows (50 → 2,000) on the real template, and set the chunk threshold from that curve.&lt;/div&gt;&lt;div style=&quot;padding-left:11px;text-indent:-11px;margin-bottom:6px&quot;&gt;•&amp;nbsp;&amp;nbsp;At or above the threshold (start at 450 rows), the doc goes to the heavy renderer (4 GB, its own queue). It renders 200-row chunks one at a time, then merges them and stamps &quot;Page x of y&quot; (pdf-lib).&lt;/div&gt;&lt;div style=&quot;padding-left:11px;text-indent:-11px;margin-bottom:6px&quot;&gt;•&amp;nbsp;&amp;nbsp;Keep pages lean: JavaScript off, no network, print CSS with a fixed table layout. Use &lt;span style=&quot;font-family:Courier New&quot;&gt;--disable-dev-shm-usage&lt;/span&gt;, which fixes a classic hidden cause of crashes.&lt;/div&gt;&lt;div style=&quot;padding-left:11px;text-indent:-11px;margin-bottom:0px&quot;&gt;•&amp;nbsp;&amp;nbsp;A crash kills the whole Lambda, so the doc moves to the heavy renderer (4 GB) and retries with smaller chunks (200 → 100 → 50). After 3: DLQ, &quot;Failed · Retry&quot;.&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;fontColor=#334155;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="486" y="332" width="388" height="246" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c3_title" value="Flaky internet breaks big ZIP downloads" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#0F172A;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="970" y="124" width="344" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c3_prob" value="&lt;b&gt;Problem:&lt;/b&gt; A 50-PDF ZIP is 15–50 MB, and one dropped connection used to restart it from zero." style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;fontColor=#64748B;fontStyle=2;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="926" y="162" width="388" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c3_zl" value="&lt;b&gt;ZIP&lt;/b&gt; · built in the browser" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11.5;fontColor=#334155;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1136" y="244" width="170" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c3_cap" value="a drop costs 1 file (≤ 1 MB), not the whole ZIP" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=11;fontColor=#64748B;fontStyle=2;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="934" y="298" width="372" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c3_ans" value="&lt;div style=&quot;padding-left:11px;text-indent:-11px;margin-bottom:6px&quot;&gt;•&amp;nbsp;&amp;nbsp;The browser fetches each PDF (≤ 1 MB) separately, 4 at a time, and retries each one with backoff.&lt;/div&gt;&lt;div style=&quot;padding-left:11px;text-indent:-11px;margin-bottom:6px&quot;&gt;•&amp;nbsp;&amp;nbsp;Each file is checked against its SHA-256. Then the ZIP is put together locally (client-zip, STORE mode, since PDFs don't compress further).&lt;/div&gt;&lt;div style=&quot;padding-left:11px;text-indent:-11px;margin-bottom:6px&quot;&gt;•&amp;nbsp;&amp;nbsp;The tray resumes where it stopped and survives page reloads (batch id kept in localStorage; fresh signed URLs on demand).&lt;/div&gt;&lt;div style=&quot;padding-left:11px;text-indent:-11px;margin-bottom:0px&quot;&gt;•&amp;nbsp;&amp;nbsp;Ready PDFs can be downloaded one by one before the batch finishes.&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;fontColor=#334155;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="926" y="332" width="388" height="246" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c4_title" value="Bulk PDFs showed stale, mixed data" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#0F172A;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1410" y="124" width="344" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c4_prob" value="&lt;b&gt;Problem:&lt;/b&gt; PDF #87, rendered 3 min after the click, read the database again and saw different data than PDF #1." style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;fontColor=#64748B;fontStyle=2;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1366" y="162" width="388" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c4_t0" value="&lt;b&gt;T0&lt;/b&gt; · click → all docs frozen in one snapshot" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=11;fontColor=#334155;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1370" y="244" width="124" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c4_t1" value="&lt;b&gt;T0 + 1 min&lt;/b&gt; · invoice #87 edited&lt;br&gt;&lt;i style=&quot;color:#D97706&quot;&gt;not in this batch → flagged&lt;/i&gt;" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=11;fontColor=#334155;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1499" y="244" width="124" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c4_t2" value="&lt;b&gt;T0 + 3 min&lt;/b&gt; · PDF #87 rendered from the T0 snapshot" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=11;fontColor=#334155;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1628" y="244" width="124" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c4_ans" value="&lt;div style=&quot;padding-left:11px;text-indent:-11px;margin-bottom:6px&quot;&gt;•&amp;nbsp;&amp;nbsp;Django reads all N documents in &lt;b&gt;one REPEATABLE READ transaction at T0&lt;/b&gt;, from Postgres and never from Redis.&lt;/div&gt;&lt;div style=&quot;padding-left:11px;text-indent:-11px;margin-bottom:6px&quot;&gt;•&amp;nbsp;&amp;nbsp;The frozen snapshot goes to S3, and renderers read only that. A batch is one moment in time, retries included.&lt;/div&gt;&lt;div style=&quot;padding-left:11px;text-indent:-11px;margin-bottom:6px&quot;&gt;•&amp;nbsp;&amp;nbsp;Every PDF prints its data version: &quot;v7 · last changed 12 Dec 2026, 18:40 IST&quot;.&lt;/div&gt;&lt;div style=&quot;padding-left:11px;text-indent:-11px;margin-bottom:0px&quot;&gt;•&amp;nbsp;&amp;nbsp;Edited after T0? Django's save hook reports it (POST /docs/:id/changed), and the tray shows &quot;Changed since generation → Regenerate&quot;. Visible, never silent.&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;fontColor=#334155;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1366" y="332" width="388" height="246" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c5_title" value="Prove a PDF wasn't modified" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#0F172A;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="90" y="624" width="344" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c5_prob" value="&lt;b&gt;Problem:&lt;/b&gt; Compliance must be able to prove a PDF is byte-for-byte what we generated." style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;fontColor=#64748B;fontStyle=2;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="46" y="662" width="388" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c5_ver" value="&lt;b&gt;Verify:&lt;/b&gt; re-hash → &lt;b style=&quot;color:#16A34A&quot;&gt;✓ matches original&lt;/b&gt; / &lt;b style=&quot;color:#DC2626&quot;&gt;✕ modified&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=11.5;fontColor=#334155;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="54" y="778" width="372" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c5_ans" value="&lt;div style=&quot;padding-left:11px;text-indent:-11px;margin-bottom:6px&quot;&gt;•&amp;nbsp;&amp;nbsp;On save, the SHA-256 of the final bytes (after the QR and page stamps) goes into the S3 checksum and a DynamoDB index. A daily digest chains them, locked in S3 and emailed to compliance.&lt;/div&gt;&lt;div style=&quot;padding-left:11px;text-indent:-11px;margin-bottom:6px&quot;&gt;•&amp;nbsp;&amp;nbsp;The archive uses S3 Object Lock in Compliance mode for 8 years (GST law: 72 months after the annual-return due date). Nobody, not even root, can edit or delete it.&lt;/div&gt;&lt;div style=&quot;padding-left:11px;text-indent:-11px;margin-bottom:6px&quot;&gt;•&amp;nbsp;&amp;nbsp;Verify page: the browser hashes the PDF and sends only the hash + doc ref (from the QR); the invoice is never uploaded → &quot;Matches the original&quot; or &quot;Modified&quot;.&lt;/div&gt;&lt;div style=&quot;padding-left:11px;text-indent:-11px;margin-bottom:0px&quot;&gt;•&amp;nbsp;&amp;nbsp;Later, for Adobe's &quot;unmodified&quot; tick, add a PAdES signature (AWS KMS key, ≈ ₹150/month). No blockchain needed.&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;fontColor=#334155;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="46" y="832" width="388" height="246" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c6_title" value="₹12,500 / month for ~30k PDFs" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#0F172A;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="530" y="624" width="344" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c6_prob" value="&lt;b&gt;Problem:&lt;/b&gt; Peaks of 1,000/min must fit a budget sized for ~30k PDFs a month." style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;fontColor=#64748B;fontStyle=2;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="486" y="662" width="388" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c6_used" value="≈ ₹5,270 (~$46)*" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#115E59;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="502" y="738" width="180" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c6_bud" value="₹12,500 budget" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontSize=12;fontColor=#475569;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="678" y="738" width="180" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c6_table" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11.5px;color:#334155;line-height:1.2&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:300px;padding:2px 6px;vertical-align:top;text-align:left;background:#FFFFFF;border-bottom:1px solid #CBD5E1;font-weight:bold;&quot;&gt;Item&lt;/td&gt;&lt;td style=&quot;width:88px;padding:2px 6px;vertical-align:top;text-align:right;background:#FFFFFF;border-bottom:1px solid #CBD5E1;font-weight:bold;&quot;&gt;$/month&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;width:300px;padding:2px 6px;vertical-align:top;text-align:left;background:#F8FAFC;&quot;&gt;Rendering: Lambda, 30k × 3 s × 2 GB&lt;/td&gt;&lt;td style=&quot;width:88px;padding:2px 6px;vertical-align:top;text-align:right;background:#F8FAFC;&quot;&gt;$4&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;width:300px;padding:2px 6px;vertical-align:top;text-align:left;background:#FFFFFF;&quot;&gt;2 warm renderers 09–21 Mon–Sat, 1 at other hours&lt;/td&gt;&lt;td style=&quot;width:88px;padding:2px 6px;vertical-align:top;text-align:right;background:#FFFFFF;&quot;&gt;$31&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;width:300px;padding:2px 6px;vertical-align:top;text-align:left;background:#F8FAFC;&quot;&gt;API Gateway + API Lambda + SQS&lt;/td&gt;&lt;td style=&quot;width:88px;padding:2px 6px;vertical-align:top;text-align:right;background:#F8FAFC;&quot;&gt;$2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;width:300px;padding:2px 6px;vertical-align:top;text-align:left;background:#FFFFFF;&quot;&gt;DynamoDB on-demand&lt;/td&gt;&lt;td style=&quot;width:88px;padding:2px 6px;vertical-align:top;text-align:right;background:#FFFFFF;&quot;&gt;$1&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;width:300px;padding:2px 6px;vertical-align:top;text-align:left;background:#F8FAFC;&quot;&gt;S3 + archive lifecycle + downloads*&lt;/td&gt;&lt;td style=&quot;width:88px;padding:2px 6px;vertical-align:top;text-align:right;background:#F8FAFC;&quot;&gt;$3&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;width:300px;padding:2px 6px;vertical-align:top;text-align:left;background:#FFFFFF;&quot;&gt;CloudWatch, ECR, Secrets&lt;/td&gt;&lt;td style=&quot;width:88px;padding:2px 6px;vertical-align:top;text-align:right;background:#FFFFFF;&quot;&gt;$5&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;width:300px;padding:2px 6px;vertical-align:top;text-align:left;background:#F8FAFC;border-top:1px solid #CBD5E1;font-weight:bold;&quot;&gt;Total ≈ ₹5,270 / month*&lt;/td&gt;&lt;td style=&quot;width:88px;padding:2px 6px;vertical-align:top;text-align:right;background:#F8FAFC;border-top:1px solid #CBD5E1;font-weight:bold;&quot;&gt;$46&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=11.5;fontColor=#334155;fontStyle=0;spacing=2;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="486" y="832" width="388" height="152.4" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c6_foot" value="*At ₹97/$ plus 18% GST (≈ ₹5,050 at ₹93/$) · first 100 GB/month of egress free · ~₹0.02–0.03 per extra PDF → the budget holds ~220–360k PDFs/month" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=10.5;fontColor=#64748B;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="486" y="988.4" width="388" height="91.6" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-math_title" value="Capacity math" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#0F172A;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="980" y="624" width="334" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-math_prob" value="Little's Law: PDFs in flight = arrival rate × time per render" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;fontColor=#64748B;fontStyle=2;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="926" y="662" width="388" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-math_n0" value="42" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=26;fontColor=#0F172A;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="936" y="720" width="117" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-math_c0" value="renders in flight&lt;br&gt;at peak&lt;br&gt;(16.7/s × 2.5 s)" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=11;fontColor=#475569;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="942" y="758" width="105" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-math_n1" value="80 + 70" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=26;fontColor=#0F172A;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1061" y="720" width="117" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-math_c1" value="parallel caps:&lt;br&gt;single + bulk" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=11;fontColor=#475569;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1067" y="758" width="105" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-math_n2" value="~400×" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=26;fontColor=#0F172A;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1186" y="720" width="117" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-math_c2" value="peak ÷&lt;br&gt;average load" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=11;fontColor=#475569;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1192" y="758" width="105" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-math_ans" value="&lt;div style=&quot;padding-left:11px;text-indent:-11px;margin-bottom:6px&quot;&gt;•&amp;nbsp;&amp;nbsp;Bulk: 10 jobs/min × ≤ 100 = ≤ 1,000 PDFs/min. A cap of 70 in parallel gives 1,400/min at 3 s each, so the peak drains (≈ 70% busy). A lone 100-PDF batch takes ≈ 6 s; at full peak, ≤ 1.5 min.&lt;/div&gt;&lt;div style=&quot;padding-left:11px;text-indent:-11px;margin-bottom:6px&quot;&gt;•&amp;nbsp;&amp;nbsp;Memory: 42 × 400 MB ≈ 17 GB at peak, spread over isolated 2 GB Lambda sandboxes. There is no shared box to run out of memory.&lt;/div&gt;&lt;div style=&quot;padding-left:11px;text-indent:-11px;margin-bottom:6px&quot;&gt;•&amp;nbsp;&amp;nbsp;30k/month is ≈ 2–3 PDFs/min in office hours. 1,000/min all day would be ~10M PDFs/month (~₹1.3 lakh), so peaks must be short bursts (month-end, before GSTR-1 on the 11th).&lt;/div&gt;&lt;div style=&quot;padding-left:11px;text-indent:-11px;margin-bottom:0px&quot;&gt;•&amp;nbsp;&amp;nbsp;&lt;b&gt;Rejected:&lt;/b&gt; one c6i.xlarge (~$125/month) manages only ~100 PDFs/min, a tenth of peak. ECS or EC2 autoscaling takes 60–90 s to react, which misses the 5 s target.&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;fontColor=#334155;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="926" y="832" width="388" height="246" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-risk_title" value="What can still break, and what happens" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#0F172A;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="624" width="334" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-risk_table" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11.5px;color:#334155;line-height:1.2&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:140px;padding:2px 6px;vertical-align:top;text-align:left;background:#FFFFFF;border-bottom:1px solid #CBD5E1;font-weight:bold;&quot;&gt;What breaks&lt;/td&gt;&lt;td style=&quot;width:248px;padding:2px 6px;vertical-align:top;text-align:left;background:#FFFFFF;border-bottom:1px solid #CBD5E1;font-weight:bold;&quot;&gt;What happens&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;width:140px;padding:2px 6px;vertical-align:top;text-align:left;background:#F8FAFC;&quot;&gt;Chromium tab crash / OOM&lt;/td&gt;&lt;td style=&quot;width:248px;padding:2px 6px;vertical-align:top;text-align:left;background:#F8FAFC;&quot;&gt;Retried on 4 GB with smaller chunks; DLQ after 3; tray shows &quot;Failed · Retry&quot;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;width:140px;padding:2px 6px;vertical-align:top;text-align:left;background:#FFFFFF;&quot;&gt;SQS delivers a message twice&lt;/td&gt;&lt;td style=&quot;width:248px;padding:2px 6px;vertical-align:top;text-align:left;background:#FFFFFF;&quot;&gt;Deterministic S3 keys + conditional status updates → no duplicate PDFs, no double counts&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;width:140px;padding:2px 6px;vertical-align:top;text-align:left;background:#F8FAFC;&quot;&gt;Double-click / client retry&lt;/td&gt;&lt;td style=&quot;width:248px;padding:2px 6px;vertical-align:top;text-align:left;background:#F8FAFC;&quot;&gt;Idempotency key (doc + version + template) → the same job is returned&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;width:140px;padding:2px 6px;vertical-align:top;text-align:left;background:#FFFFFF;&quot;&gt;Cold start on a burst&lt;/td&gt;&lt;td style=&quot;width:248px;padding:2px 6px;vertical-align:top;text-align:left;background:#FFFFFF;&quot;&gt;2 kept warm 09–21 IST Mon–Sat, 1 at all other hours; lean image; Chromium reused across renders&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;width:140px;padding:2px 6px;vertical-align:top;text-align:left;background:#F8FAFC;&quot;&gt;Django restarts mid-batch&lt;/td&gt;&lt;td style=&quot;width:248px;padding:2px 6px;vertical-align:top;text-align:left;background:#F8FAFC;&quot;&gt;The batch keeps going, because the snapshot is self-contained&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;width:140px;padding:2px 6px;vertical-align:top;text-align:left;background:#FFFFFF;&quot;&gt;Bad data / template bug&lt;/td&gt;&lt;td style=&quot;width:248px;padding:2px 6px;vertical-align:top;text-align:left;background:#FFFFFF;&quot;&gt;Fail fast, no retries; error shown per file; alarm raised&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;width:140px;padding:2px 6px;vertical-align:top;text-align:left;background:#F8FAFC;&quot;&gt;Hindi/Tamil text or ₹ shows as boxes&lt;/td&gt;&lt;td style=&quot;width:248px;padding:2px 6px;vertical-align:top;text-align:left;background:#F8FAFC;&quot;&gt;Noto fonts bundled in the image&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;width:140px;padding:2px 6px;vertical-align:top;text-align:left;background:#FFFFFF;&quot;&gt;One customer floods the queue&lt;/td&gt;&lt;td style=&quot;width:248px;padding:2px 6px;vertical-align:top;text-align:left;background:#FFFFFF;&quot;&gt;Fair queue (group = customer); ≤ 300 PDFs/min and ≤ 3 batches per customer&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;width:140px;padding:2px 6px;vertical-align:top;text-align:left;background:#F8FAFC;&quot;&gt;Lambda concurrency quota too low&lt;/td&gt;&lt;td style=&quot;width:248px;padding:2px 6px;vertical-align:top;text-align:left;background:#F8FAFC;&quot;&gt;Ask AWS for ≥ 500 before launch (peak needs ≈ 300); alarm on throttles&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;width:140px;padding:2px 6px;vertical-align:top;text-align:left;background:#FFFFFF;&quot;&gt;Renders slower than 2–3 s&lt;/td&gt;&lt;td style=&quot;width:248px;padding:2px 6px;vertical-align:top;text-align:left;background:#FFFFFF;&quot;&gt;Benchmark + load test before launch; alarm if p95 &gt; 4 s; fix template or 3 GB&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;width:140px;padding:2px 6px;vertical-align:top;text-align:left;background:#F8FAFC;&quot;&gt;Chromium relaunched per PDF&lt;/td&gt;&lt;td style=&quot;width:248px;padding:2px 6px;vertical-align:top;text-align:left;background:#F8FAFC;&quot;&gt;Launched once per sandbox, recycled every 200; alarm if reuse &lt; 95%&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=11.5;fontColor=#334155;fontStyle=0;spacing=2;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1366" y="662" width="388" height="416" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c2_a1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#64748B;endArrow=block;endFill=1;endSize=5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-c2_po" target="p2-c2_ch1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c2_a2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#64748B;endArrow=block;endFill=1;endSize=5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-c2_ch1" target="p2-c2_doc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c3_a1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#64748B;endArrow=block;endFill=1;endSize=5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-c3_grid" target="p2-c3_zip">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c5_a1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#64748B;endArrow=block;endFill=1;endSize=5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-c5_pdf" target="p2-c5_hash">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c5_a2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#64748B;endArrow=block;endFill=1;endSize=5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-c5_hash" target="p2-c5_lock">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c1_chip" value="C1" style="rounded=1;arcSize=50;html=1;fillColor=#7C3AED;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=11;fontFamily=Helvetica;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="46" y="128" width="36" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c2_chip" value="C2" style="rounded=1;arcSize=50;html=1;fillColor=#7C3AED;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=11;fontFamily=Helvetica;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="486" y="128" width="36" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c3_chip" value="C3" style="rounded=1;arcSize=50;html=1;fillColor=#7C3AED;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=11;fontFamily=Helvetica;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="926" y="128" width="36" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c4_chip" value="C4" style="rounded=1;arcSize=50;html=1;fillColor=#7C3AED;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=11;fontFamily=Helvetica;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1366" y="128" width="36" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c5_chip" value="C5" style="rounded=1;arcSize=50;html=1;fillColor=#7C3AED;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=11;fontFamily=Helvetica;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="46" y="628" width="36" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-c6_chip" value="C6" style="rounded=1;arcSize=50;html=1;fillColor=#7C3AED;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=11;fontFamily=Helvetica;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="486" y="628" width="36" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-math_chip" value="MATH" style="rounded=1;arcSize=50;html=1;fillColor=#334155;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=11;fontFamily=Helvetica;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="926" y="628" width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-risk_chip" value="RISK" style="rounded=1;arcSize=50;html=1;fillColor=#334155;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=11;fontFamily=Helvetica;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1366" y="628" width="46" height="22" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="3 · Download Tray UX" id="page-tray-ux">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1000" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p3-t1_box" value="" style="rounded=1;absoluteArcSize=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#E2E8F0;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="150" width="380" height="402" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t2_box" value="" style="rounded=1;absoluteArcSize=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#E2E8F0;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="490" y="150" width="380" height="408" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t3_box" value="" style="rounded=1;absoluteArcSize=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#E2E8F0;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="930" y="150" width="380" height="362" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-toast_ok" value="✓ &lt;b&gt;Invoices_13-Dec-2026.zip&lt;/b&gt; saved · 47 files · 18.4 MB · SHA256SUMS.txt included" style="rounded=1;absoluteArcSize=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#F0FDF4;strokeColor=#86EFAC;fontColor=#166534;fontFamily=Helvetica;fontSize=12;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="930" y="526" width="380" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-toast0" value="⟳ Preparing INV-1043.pdf…" style="rounded=1;absoluteArcSize=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#1E293B;strokeColor=none;shadow=1;fontColor=#FFFFFF;fontFamily=Helvetica;fontSize=12.5;align=left;verticalAlign=middle;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="1370" y="150" width="380" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-toast1" value="✓ INV-1043.pdf downloaded (2.8 s)" style="rounded=1;absoluteArcSize=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#1E293B;strokeColor=none;shadow=1;fontColor=#FFFFFF;fontFamily=Helvetica;fontSize=12.5;align=left;verticalAlign=middle;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="1370" y="200" width="380" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-toast2" value="⟳ Large document (512 rows) — about 15 s" style="rounded=1;absoluteArcSize=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#1E293B;strokeColor=none;shadow=1;fontColor=#FFFFFF;fontFamily=Helvetica;fontSize=12.5;align=left;verticalAlign=middle;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="1370" y="250" width="380" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-sd_frame" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;html=1;whiteSpace=wrap;fillColor=#F8FAFC;strokeColor=#E2E8F0;" vertex="1" parent="1">
+          <mxGeometry x="1370" y="385" width="380" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-poll_note" value="&lt;div style=&quot;padding-left:11px;text-indent:-11px;margin-bottom:3px&quot;&gt;•&amp;nbsp;&amp;nbsp;The tray polls &lt;span style=&quot;font-family:Courier New&quot;&gt;GET /batches/{id}&lt;/span&gt; every 2 s. It gets &quot;304 Not Modified&quot; (ETag) when nothing changed, and slows to every 5 s when the tab is hidden.&lt;/div&gt;&lt;div style=&quot;padding-left:11px;text-indent:-11px;margin-bottom:0px&quot;&gt;•&amp;nbsp;&amp;nbsp;&lt;b&gt;Why polling and not SSE, for now:&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding-left:24px;text-indent:-11px;margin-bottom:1px&quot;&gt;–&amp;nbsp;&amp;nbsp;Django's sync workers can't hold streams open.&lt;/div&gt;&lt;div style=&quot;padding-left:24px;text-indent:-11px;margin-bottom:1px&quot;&gt;–&amp;nbsp;&amp;nbsp;Office proxies often buffer SSE.&lt;/div&gt;&lt;div style=&quot;padding-left:24px;text-indent:-11px;margin-bottom:6px&quot;&gt;–&amp;nbsp;&amp;nbsp;On a flaky link, a poll simply succeeds next time.&lt;/div&gt;&lt;div style=&quot;padding-left:11px;text-indent:-11px;margin-bottom:6px&quot;&gt;•&amp;nbsp;&amp;nbsp;Load: 10 active batches × 1 poll every 2 s = 5 requests/s, which is trivial.&lt;/div&gt;&lt;div style=&quot;padding-left:11px;text-indent:-11px;margin-bottom:6px&quot;&gt;•&amp;nbsp;&amp;nbsp;Active batch ids live in &lt;span style=&quot;font-family:Courier New&quot;&gt;localStorage&lt;/span&gt;, so the tray reappears on every ERP page (Django pages are full reloads).&lt;/div&gt;&lt;div style=&quot;padding-left:11px;text-indent:-11px;margin-bottom:0px&quot;&gt;•&amp;nbsp;&amp;nbsp;Upgrade path: SSE from the PDF API with the same JSON, if it's ever needed.&lt;/div&gt;" style="rounded=1;absoluteArcSize=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#F8FAFC;strokeColor=#E2E8F0;fontColor=#334155;fontFamily=Helvetica;fontSize=12;align=left;verticalAlign=top;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="1370" y="665" width="380" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t1_head" value="" style="rounded=1;absoluteArcSize=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#1E293B;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="50" y="150" width="380" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t1_head_sq" value="" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#1E293B;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="50" y="186" width="380" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t1_track" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#E2E8F0;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="66" y="234" width="348" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t1_seg0" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#EA580C;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="66" y="234" width="160" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t1_sep0" value="" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#F1F5F9;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="50" y="260" width="380" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t1_g0" value="" style="rounded=1;absoluteArcSize=1;arcSize=6;html=1;whiteSpace=wrap;fillColor=#475569;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="66" y="269" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t1_g0_pg" value="" style="shape=note;size=4;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="72" y="273" width="10" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t1_sep1" value="" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#F1F5F9;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="50" y="300" width="380" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t1_g1" value="" style="rounded=1;absoluteArcSize=1;arcSize=6;html=1;whiteSpace=wrap;fillColor=#475569;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="66" y="309" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t1_g1_pg" value="" style="shape=note;size=4;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="72" y="313" width="10" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t1_sep2" value="" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#F1F5F9;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="50" y="340" width="380" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t1_g2" value="" style="rounded=1;absoluteArcSize=1;arcSize=6;html=1;whiteSpace=wrap;fillColor=#475569;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="66" y="349" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t1_g2_pg" value="" style="shape=note;size=4;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="72" y="353" width="10" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t1_sep3" value="" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#F1F5F9;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="50" y="380" width="380" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t1_g3" value="" style="rounded=1;absoluteArcSize=1;arcSize=6;html=1;whiteSpace=wrap;fillColor=#475569;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="66" y="389" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t1_g3_pg" value="" style="shape=note;size=4;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="72" y="393" width="10" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t1_sep4" value="" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#F1F5F9;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="50" y="420" width="380" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t1_g4" value="" style="rounded=1;absoluteArcSize=1;arcSize=6;html=1;whiteSpace=wrap;fillColor=#475569;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="66" y="429" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t1_g4_pg" value="" style="shape=note;size=4;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="72" y="433" width="10" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t1_sep_more" value="" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#F1F5F9;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="50" y="460" width="380" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t1_sep_foot" value="" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#E2E8F0;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="50" y="500" width="380" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t2_head" value="" style="rounded=1;absoluteArcSize=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#1E293B;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="490" y="150" width="380" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t2_head_sq" value="" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#1E293B;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="490" y="186" width="380" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t2_track" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#E2E8F0;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="506" y="234" width="348" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t2_seg0" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#16A34A;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="506" y="234" width="327" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t2_seg1" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#DC2626;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="833" y="234" width="21" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t2_banner" value="⚠ 2 invoices changed after you started · &lt;b&gt;Regenerate&lt;/b&gt;" style="rounded=1;absoluteArcSize=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#FFFBEB;strokeColor=#FDE68A;fontColor=#92400E;fontFamily=Helvetica;fontSize=12;align=left;verticalAlign=middle;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="502" y="262" width="356" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t2_sep0" value="" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#F1F5F9;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="490" y="306" width="380" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t2_g0" value="" style="rounded=1;absoluteArcSize=1;arcSize=6;html=1;whiteSpace=wrap;fillColor=#475569;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="506" y="315" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t2_g0_pg" value="" style="shape=note;size=4;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="512" y="319" width="10" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t2_sep1" value="" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#F1F5F9;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="490" y="346" width="380" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t2_g1" value="" style="rounded=1;absoluteArcSize=1;arcSize=6;html=1;whiteSpace=wrap;fillColor=#475569;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="506" y="355" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t2_g1_pg" value="" style="shape=note;size=4;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="512" y="359" width="10" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t2_sep2" value="" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#F1F5F9;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="490" y="386" width="380" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t2_g2" value="" style="rounded=1;absoluteArcSize=1;arcSize=6;html=1;whiteSpace=wrap;fillColor=#475569;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="506" y="395" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t2_g2_pg" value="" style="shape=note;size=4;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="512" y="399" width="10" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t2_sep3" value="" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#F1F5F9;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="490" y="426" width="380" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t2_g3" value="" style="rounded=1;absoluteArcSize=1;arcSize=6;html=1;whiteSpace=wrap;fillColor=#475569;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="506" y="435" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t2_g3_pg" value="" style="shape=note;size=4;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="512" y="439" width="10" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t2_sep_more" value="" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#F1F5F9;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="490" y="466" width="380" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t2_sep_foot" value="" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#E2E8F0;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="490" y="506" width="380" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t2_btn1" value="Retry 3 failed" style="rounded=1;absoluteArcSize=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5E1;fontFamily=Helvetica;fontSize=12;fontColor=#334155;fontStyle=1;align=center;verticalAlign=middle;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="506" y="516" width="140" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t2_btn2" value="⬇︎ Download ZIP (47)" style="rounded=1;absoluteArcSize=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#2563EB;strokeColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="656" y="516" width="198" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t3_head" value="" style="rounded=1;absoluteArcSize=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#1E293B;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="930" y="150" width="380" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t3_head_sq" value="" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#1E293B;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="930" y="186" width="380" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t3_track" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#E2E8F0;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="946" y="234" width="348" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t3_seg0" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#2563EB;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="946" y="234" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t3_sep0" value="" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#F1F5F9;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="930" y="260" width="380" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t3_g0" value="" style="rounded=1;absoluteArcSize=1;arcSize=6;html=1;whiteSpace=wrap;fillColor=#475569;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="946" y="269" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t3_g0_pg" value="" style="shape=note;size=4;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="952" y="273" width="10" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t3_sep1" value="" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#F1F5F9;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="930" y="300" width="380" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t3_g1" value="" style="rounded=1;absoluteArcSize=1;arcSize=6;html=1;whiteSpace=wrap;fillColor=#475569;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="946" y="309" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t3_g1_pg" value="" style="shape=note;size=4;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="952" y="313" width="10" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t3_sep2" value="" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#F1F5F9;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="930" y="340" width="380" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t3_g2" value="" style="rounded=1;absoluteArcSize=1;arcSize=6;html=1;whiteSpace=wrap;fillColor=#475569;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="946" y="349" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t3_g2_pg" value="" style="shape=note;size=4;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="952" y="353" width="10" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t3_sep3" value="" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#F1F5F9;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="930" y="380" width="380" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t3_g3" value="" style="rounded=1;absoluteArcSize=1;arcSize=6;html=1;whiteSpace=wrap;fillColor=#475569;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="946" y="389" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t3_g3_pg" value="" style="shape=note;size=4;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="952" y="393" width="10" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t3_sep_more" value="" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#F1F5F9;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="930" y="420" width="380" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t3_sep_foot" value="" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#E2E8F0;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="930" y="460" width="380" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-sd_queued" value="Queued" style="rounded=1;absoluteArcSize=1;arcSize=28;html=1;whiteSpace=wrap;fillColor=#64748B;strokeColor=none;fontFamily=Helvetica;fontSize=11;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacing=2;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1384" y="405" width="76" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-sd_rendering" value="Rendering" style="rounded=1;absoluteArcSize=1;arcSize=28;html=1;whiteSpace=wrap;fillColor=#2563EB;strokeColor=none;fontFamily=Helvetica;fontSize=11;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacing=2;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1484" y="405" width="96" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-sd_ready" value="Ready" style="rounded=1;absoluteArcSize=1;arcSize=28;html=1;whiteSpace=wrap;fillColor=#16A34A;strokeColor=none;fontFamily=Helvetica;fontSize=11;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacing=2;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1604" y="405" width="76" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-sd_failed" value="Failed" style="rounded=1;absoluteArcSize=1;arcSize=28;html=1;whiteSpace=wrap;fillColor=#DC2626;strokeColor=none;fontFamily=Helvetica;fontSize=11;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacing=2;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1484" y="475" width="72" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-sd_changed" value="Changed since generation" style="rounded=1;absoluteArcSize=1;arcSize=28;html=1;whiteSpace=wrap;fillColor=#D97706;strokeColor=none;fontFamily=Helvetica;fontSize=11;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacing=2;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1590" y="475" width="150" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-title" value="Download Tray — what the user sees" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=26;fontColor=#0F172A;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1200" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-subtitle" value="Bulk generation never leaves the user guessing: a live count, per-file status, one-click retry and a ZIP that survives bad connections" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontColor=#64748B;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="58" width="1400" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-cap1" value="① While generating" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#0F172A;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="50" y="112" width="380" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t1_head_t" value="Generating 50 PDFs" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;fontColor=#FFFFFF;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="66" y="150" width="290" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t1_head_ic" value="⌄&amp;nbsp;&amp;nbsp;✕" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontSize=14;fontColor=#CBD5E1;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="350" y="150" width="64" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t1_prog_t" value="23 of 50 ready · about 1 min left" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#334155;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="66" y="206" width="348" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t1_fn0" value="INV-1043.pdf" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12.5;fontColor=#0F172A;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="98" y="260" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t1_st0" value="✓ Ready ⬇︎" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontSize=12;fontColor=#16A34A;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="210" y="260" width="204" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t1_fn1" value="INV-1044.pdf" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12.5;fontColor=#0F172A;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="98" y="300" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t1_st1" value="✓ Ready ⬇︎" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontSize=12;fontColor=#16A34A;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="210" y="300" width="204" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t1_fn2" value="PO-0981.pdf" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12.5;fontColor=#0F172A;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="98" y="340" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t1_st2" value="⟳ Large (512 rows) · ~15 s" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontSize=12;fontColor=#2563EB;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="210" y="340" width="204" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t1_fn3" value="INV-1045.pdf" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12.5;fontColor=#0F172A;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="98" y="380" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t1_st3" value="⟳ Rendering…" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontSize=12;fontColor=#2563EB;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="210" y="380" width="204" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t1_fn4" value="INV-1046.pdf" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12.5;fontColor=#0F172A;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="98" y="420" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t1_st4" value="Queued" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontSize=12;fontColor=#64748B;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="210" y="420" width="204" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t1_more" value="+ 45 more" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=12;fontColor=#64748B;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="66" y="460" width="348" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t1_foot" value="You can keep working — this tray follows you across pages." style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#64748B;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="66" y="500" width="348" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-ex1" value="Progress counts files (23 of 50), not a vague spinner. Large documents say so up front. The tray polls every 2 s." style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;fontColor=#475569;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="50" y="620" width="380" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-cap2" value="② Finished — 3 failed" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#0F172A;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="490" y="112" width="380" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t2_head_t" value="47 ready · 3 failed" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;fontColor=#FFFFFF;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="506" y="150" width="290" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t2_head_ic" value="⌄&amp;nbsp;&amp;nbsp;✕" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontSize=14;fontColor=#CBD5E1;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="790" y="150" width="64" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t2_prog_t" value="Finished in 1 min 12 s" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#334155;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="506" y="206" width="348" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t2_fn0" value="INV-1077.pdf" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12.5;fontColor=#0F172A;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="538" y="306" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t2_st0" value="✕ Failed · &lt;b style=&quot;color:#2563EB&quot;&gt;Retry&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontSize=12;fontColor=#DC2626;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="650" y="306" width="204" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t2_fn1" value="INV-1081.pdf" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12.5;fontColor=#0F172A;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="538" y="346" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t2_st1" value="✕ Failed · &lt;b style=&quot;color:#2563EB&quot;&gt;Retry&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontSize=12;fontColor=#DC2626;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="650" y="346" width="204" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t2_fn2" value="PO-0990.pdf" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12.5;fontColor=#0F172A;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="538" y="386" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t2_st2" value="✕ Timed out · &lt;b style=&quot;color:#2563EB&quot;&gt;Retry&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontSize=12;fontColor=#DC2626;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="650" y="386" width="204" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t2_fn3" value="INV-1043.pdf" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12.5;fontColor=#0F172A;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="538" y="426" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t2_st3" value="✓ Ready ⬇︎" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontSize=12;fontColor=#16A34A;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="650" y="426" width="204" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t2_more" value="+ 46 ready" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=12;fontColor=#64748B;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="506" y="466" width="348" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-ex2" value="Failures are listed first, each with one-click Retry (same frozen snapshot). Edits made after the click are flagged, never silently mixed in." style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;fontColor=#475569;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="490" y="620" width="380" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-cap3" value="③ Downloading the ZIP" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#0F172A;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="930" y="112" width="380" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t3_head_t" value="Downloading ZIP · 31 of 47" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;fontColor=#FFFFFF;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="946" y="150" width="290" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t3_head_ic" value="⌄&amp;nbsp;&amp;nbsp;✕" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontSize=14;fontColor=#CBD5E1;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="150" width="64" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t3_prog_t" value="12.1 of 18.4 MB · connection dropped, retrying 1 file" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#334155;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="946" y="206" width="348" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t3_fn0" value="INV-1060.pdf" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12.5;fontColor=#0F172A;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="978" y="260" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t3_st0" value="↻ Retrying (2 of 5)…" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontSize=12;fontColor=#D97706;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="260" width="204" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t3_fn1" value="INV-1059.pdf" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12.5;fontColor=#0F172A;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="978" y="300" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t3_st1" value="✓ Added to ZIP" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontSize=12;fontColor=#16A34A;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="300" width="204" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t3_fn2" value="INV-1058.pdf" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12.5;fontColor=#0F172A;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="978" y="340" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t3_st2" value="✓ Added to ZIP" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontSize=12;fontColor=#16A34A;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="340" width="204" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t3_fn3" value="INV-1061.pdf" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12.5;fontColor=#0F172A;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="978" y="380" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t3_st3" value="Waiting" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontSize=12;fontColor=#64748B;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="380" width="204" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t3_more" value="+ 43 more" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=12;fontColor=#64748B;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="946" y="420" width="348" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-t3_foot" value="If the connection drops, we resume from file 32 — not from zero." style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#64748B;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="946" y="460" width="348" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-ex3" value="Files download one by one into a ZIP built in the browser, and each is checked against its SHA-256. A drop retries one file." style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;fontColor=#475569;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="930" y="620" width="380" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-cap4" value="Single PDF — just a toast" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#0F172A;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1370" y="112" width="380" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-toast_cap" value="Same widget in minimal mode. Re-downloading an unchanged invoice is instant (render cache)." style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;fontColor=#64748B;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1370" y="298" width="380" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-cap5" value="Status of each file" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#0F172A;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1370" y="350" width="380" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-sd_l1" value="Retry" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#64748B;fontStyle=2;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1444" y="469" width="40" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-sd_l2" value="Regenerate" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=11;fontColor=#64748B;fontStyle=2;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1510" y="551" width="90" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-cap6" value="How live progress works" style="text;html=1;whiteSpace=wrap;fontFamily=Helvetica;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#0F172A;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1370" y="630" width="380" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-sd_a1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#64748B;endArrow=block;endFill=1;endSize=6;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-sd_queued" target="p3-sd_rendering">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-sd_a2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#64748B;endArrow=block;endFill=1;endSize=6;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-sd_rendering" target="p3-sd_ready">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-sd_a3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#64748B;endArrow=block;endFill=1;endSize=6;exitX=0.375;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-sd_rendering" target="p3-sd_failed">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-sd_a4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#64748B;endArrow=block;endFill=1;endSize=6;exitX=0.394737;exitY=1;exitDx=0;exitDy=0;entryX=0.293333;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-sd_ready" target="p3-sd_changed">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-sd_r1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;dashed=1;dashPattern=5 4;strokeColor=#64748B;endArrow=block;endFill=1;endSize=6;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.736842;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-sd_failed" target="p3-sd_queued">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1440" y="489" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-sd_r2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;dashed=1;dashPattern=5 4;strokeColor=#64748B;endArrow=block;endFill=1;endSize=6;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.342105;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-sd_changed" target="p3-sd_queued">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1665" y="548" />
+              <mxPoint x="1410" y="548" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
